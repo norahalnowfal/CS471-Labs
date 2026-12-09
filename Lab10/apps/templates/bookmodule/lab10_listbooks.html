@@ -1,0 +1,23 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Book List {% endblock title %}
+
+{% block content %}
+
+<h1>Book List</h1>
+
+<a href="{% url 'books.lab10_addbook' %}">Add New Book</a>
+
+<ul>
+    {% for book in books %}
+        <li>
+            {{ book.title }} - {{ book.author }} - {{ book.price }}
+
+            <a href="{% url 'books.lab10_editbook' book.id %}">Edit</a>
+            <a href="{% url 'books.lab10_deletebook' book.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock content %}

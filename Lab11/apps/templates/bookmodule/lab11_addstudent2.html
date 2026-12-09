@@ -1,0 +1,17 @@
+
+{% extends "layouts/base.html" %}
+{% block title %} Add Student {% endblock title %}
+
+{% block content %}
+<h1>Add New Student - Many to Many</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Student</button>
+</form>
+
+<a href="{% url 'books.lab11_liststudents2' %}">
+    Back to Students List
+</a>
+{% endblock content %}

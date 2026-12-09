@@ -1,0 +1,31 @@
+
+{% extends "layouts/base.html" %}
+{% block title %} Students - Many to Many {% endblock title %}
+
+{% block content %}
+<h1>Students - Many to Many</h1>
+
+<a href="{% url 'books.lab11_addstudent2' %}">
+    Add New Student
+</a>
+
+<ul>
+    {% for student in students %}
+    <li>
+        {{ student.name }} - Age: {{ student.age }}
+
+        <p>Addresses:</p>
+        <ul>
+            {% for address in student.addresses.all %}
+                <li>{{ address.city }}</li>
+            {% empty %}
+                <li>No addresses</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'books.lab11_editstudent2' student.id %}">Edit</a>
+        <a href="{% url 'books.lab11_deletestudent2' student.id %}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock content %}

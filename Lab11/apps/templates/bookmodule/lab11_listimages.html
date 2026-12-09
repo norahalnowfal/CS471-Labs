@@ -1,0 +1,22 @@
+
+{% extends "layouts/base.html" %}
+{% block title %} Student Images {% endblock title %}
+
+{% block content %}
+<h1>Uploaded Student Images</h1>
+
+<a href="{% url 'books.lab11_uploadimage' %}">
+    Upload New Image
+</a>
+
+<ul>
+    {% for item in images %}
+    <li>
+        <p>{{ item.name }}</p>
+        <img src="{{ item.image.url }}" width="200" alt="{{ item.name }}">
+    </li>
+    {% empty %}
+    <li>No images uploaded yet.</li>
+    {% endfor %}
+</ul>
+{% endblock content %}

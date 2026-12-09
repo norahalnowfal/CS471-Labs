@@ -1,0 +1,28 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Search Results {% endblock title %}
+
+{% block content %}
+
+<h1>Search Results</h1>
+
+{% if books %}
+    <ul>
+        {% for book in books %}
+            <li>
+               
+                ID: {{ book.id }},
+                Title: <strong>{{ book.title }}</strong>
+                - {{ book.author }}
+
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No books found.</p>
+{% endif %}
+
+<a href="{% url 'books.search' %}">Back to Search</a>
+
+{% endblock content %}

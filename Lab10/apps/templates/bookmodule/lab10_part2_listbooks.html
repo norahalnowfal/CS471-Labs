@@ -1,0 +1,23 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Book List - Part 2 {% endblock title %}
+
+{% block content %}
+
+<h1>Book List - Django Forms</h1>
+
+<a href="{% url 'books.lab10_part2_addbook' %}">Add New Book</a>
+
+<ul>
+    {% for book in books %}
+        <li>
+            {{ book.title }} - {{ book.author }} - {{ book.price }}
+
+            <a href="{% url 'books.lab10_part2_editbook' book.id %}">Edit</a>
+            <a href="{% url 'books.lab10_part2_deletebook' book.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock content %}

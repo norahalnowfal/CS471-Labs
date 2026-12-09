@@ -1,0 +1,22 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Add Book - Django Forms {% endblock title %}
+
+{% block content %}
+
+<h1>Add New Book - Django Forms</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Add Book</button>
+</form>
+
+<a href="{% url 'books.lab10_part2_listbooks' %}">
+    Back to Book List
+</a>
+
+{% endblock content %}

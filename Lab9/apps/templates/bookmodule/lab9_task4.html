@@ -1,0 +1,21 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Publisher Prices {% endblock title %}
+
+{% block content %}
+
+<h1>Book Prices per Publisher</h1>
+
+<ul>
+    {% for publisher in publishers %}
+        <li>
+            {{ publisher.name }}:
+            Average: {{ publisher.average_price|floatformat:2 }},
+            Min: {{ publisher.minimum_price }},
+            Max: {{ publisher.maximum_price }}
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock content %}

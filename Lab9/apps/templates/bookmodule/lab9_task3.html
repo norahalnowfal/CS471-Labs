@@ -1,0 +1,19 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %} Oldest Books {% endblock title %}
+
+{% block content %}
+
+<h1>Oldest Book per Publisher</h1>
+
+<ul>
+    {% for publisher in publishers %}
+        <li>
+            {{ publisher.name }}:
+            {{ publisher.oldest_book }}
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock content %}
